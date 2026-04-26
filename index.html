@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇫🇷 → 🇷🇸 Business Transition Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #EFE9DE;
+    --warm-gray: #C7C3C1;
+    --coral: #FF9588;
+    --teal: #5AADAC;
+    --dark: #3d3a36;
+    --mid: #6b6560;
+    --light: #f7f3ee;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: var(--sand);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(90,173,172,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(255,149,136,0.1) 0%, transparent 60%);
+  }
+
+  .hero-flag {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+  }
+
+  .hero-arrow {
+    font-size: 1.5rem;
+    color: var(--coral);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(4px); opacity: 0.7; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    color: var(--warm-gray);
+    max-width: 560px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+
+  /* PROFILE CARDS */
+  .profile-bar {
+    background: var(--sand);
+    border-bottom: 1px solid var(--warm-gray);
+    padding: 0 40px;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .profile-item {
+    padding: 20px 16px;
+    border-right: 1px solid var(--warm-gray);
+    text-align: center;
+  }
+
+  .profile-item:last-child { border-right: none; }
+
+  .profile-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .profile-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 40px;
+  }
+
+  /* PHASE SECTIONS */
+  .phase {
+    margin-bottom: 48px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(61,58,54,0.08);
+  }
+
+  .phase-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.2s;
+  }
+
+  .phase-header:hover { opacity: 0.9; }
+
+  .phase-1 .phase-header { background: var(--dark); color: var(--sand); }
+  .phase-2 .phase-header { background: var(--teal); color: var(--white); }
+  .phase-3 .phase-header { background: var(--coral); color: var(--white); }
+  .phase-4 .phase-header { background: var(--mid); color: var(--sand); }
+
+  .phase-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    opacity: 0.4;
+    line-height: 1;
+    min-width: 36px;
+  }
+
+  .phase-title-block { flex: 1; }
+
+  .phase-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .phase-timing {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .phase-toggle {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .phase-toggle.open { transform: rotate(180deg); }
+
+  .phase-body {
+    background: var(--white);
+    display: none;
+  }
+
+  .phase-body.open { display: block; }
+
+  /* STEPS */
+  .step {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--sand);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step:hover { background: var(--light); }
+
+  .step-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--warm-gray);
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: transparent;
+  }
+
+  .step-checkbox.checked {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  .step-checkbox.checked::after {
+    content: '✓';
+  }
+
+  .step-content { flex: 1; }
+
+  .step-num {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--warm-gray);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .step-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .step-bullets li {
+    font-size: 0.88rem;
+    color: var(--mid);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .step-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--warm-gray);
+    font-size: 0.75rem;
+  }
+
+  .step-bullets li strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  .step-bullets li .tag {
+    display: inline-block;
+    background: var(--sand);
+    color: var(--mid);
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .step-bullets li .tag.green {
+    background: rgba(90,173,172,0.15);
+    color: #2d8a89;
+  }
+
+  .step-bullets li .tag.red {
+    background: rgba(255,149,136,0.15);
+    color: #c0473a;
+  }
+
+  /* DONE state for steps */
+  .step.done .step-title { text-decoration: line-through; color: var(--warm-gray); }
+  .step.done .step-bullets li { opacity: 0.5; }
+
+  /* PROTECTIONS */
+  .protections {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 32px 28px;
+    margin-bottom: 48px;
+    color: var(--sand);
+  }
+
+  .protections h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--sand);
+  }
+
+  .protection-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(199,195,193,0.15);
+    align-items: flex-start;
+  }
+
+  .protection-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .protection-icon { font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+
+  .protection-text { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; }
+
+  .protection-text strong { color: var(--sand); }
+
+  /* RISKS */
+  .risks {
+    background: #fff5f4;
+    border: 1px solid rgba(255,149,136,0.3);
+    border-radius: 12px;
+    padding: 32px 28px;
+    margin-bottom: 48px;
+  }
+
+  .risks h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+
+  .risk-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,149,136,0.2);
+  }
+
+  .risk-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .risk-title {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .risk-title::before { content: '⚠️'; font-size: 0.85rem; }
+
+  .risk-text { font-size: 0.85rem; color: var(--mid); margin-bottom: 6px; }
+
+  .risk-prevention {
+    font-size: 0.83rem;
+    color: #2d8a89;
+    font-weight: 500;
+  }
+
+  .risk-prevention::before { content: '✓ '; }
+
+
+
+  /* TIMELINE */
+  .timeline {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(61,58,54,0.08);
+    margin-bottom: 48px;
+  }
+
+  .timeline-header {
+    background: var(--teal);
+    color: white;
+    padding: 20px 28px;
+  }
+
+  .timeline-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+  }
+
+  .timeline-body { padding: 28px; }
+
+  .timeline-track {
+    position: relative;
+    padding-bottom: 8px;
+  }
+
+  .timeline-bar-bg {
+    height: 8px;
+    background: var(--sand);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .timeline-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--coral));
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  .timeline-phases {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr 2fr 2fr;
+    gap: 4px;
+  }
+
+  .tl-phase {
+    text-align: center;
+  }
+
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--warm-gray);
+    margin: 0 auto 8px;
+    transition: background 0.3s;
+  }
+
+  .tl-dot.active { background: var(--teal); }
+  .tl-dot.done { background: var(--coral); }
+
+  .tl-label {
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .tl-weeks {
+    font-size: 0.65rem;
+    color: var(--warm-gray);
+    margin-top: 2px;
+  }
+
+  /* PROGRESS */
+  .progress-bar-section {
+    background: var(--sand);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--warm-gray);
+  }
+
+  .progress-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--warm-gray);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    font-size: 0.8rem;
+    color: var(--mid);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: var(--warm-gray);
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 0.8rem;
+  }
+
+  footer span { color: var(--coral); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .main { padding: 32px 20px; }
+    .hero { padding: 40px 20px 36px; }
+    .profile-bar { padding: 0 20px; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .comparison-col:first-child { border-right: none; border-bottom: 1px solid var(--sand); }
+    .saving-banner { flex-direction: column; gap: 8px; text-align: center; }
+    .timeline-phases { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .phase-header { padding: 16px 20px; }
+    .step { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-flag">
+    <span>🇫🇷</span>
+    <span class="hero-arrow">→</span>
+    <span>🇷🇸</span>
+  </div>
+  <h1>Business Transition Roadmap</h1>
+  <p>Auto-Entrepreneur to Paušalni Obrt — a step-by-step guide to relocating your coaching & consulting business from France to Serbia</p>
+</div>
+
+<!-- PROFILE BAR -->
+<div class="profile-bar">
+  <div class="profile-grid">
+    <div class="profile-item">
+      <div class="profile-label">Business type</div>
+      <div class="profile-value">Coaching & Consulting</div>
+    </div>
+    <div class="profile-item">
+      <div class="profile-label">French structure</div>
+      <div class="profile-value">Auto-Entrepreneur</div>
+    </div>
+    <div class="profile-item">
+      <div class="profile-label">Serbian structure</div>
+      <div class="profile-value">Paušalni Obrt</div>
+    </div>
+    <div class="profile-item">
+      <div class="profile-label">Timeline</div>
+      <div class="profile-value">~6 months</div>
+    </div>
+    <div class="profile-item">
+      <div class="profile-label">Complexity</div>
+      <div class="profile-value">Low ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- PROGRESS -->
+  <div class="progress-bar-section" style="border-radius:12px; margin-bottom:32px; box-shadow: 0 2px 12px rgba(61,58,54,0.08);">
+    <span class="progress-label">Steps completed</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-count" id="progressCount">0 / 14</span>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase phase-1">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">01</div>
+      <div class="phase-title-block">
+        <div class="phase-label">Phase 1</div>
+        <div class="phase-title">Pre-Move Planning</div>
+      </div>
+      <div class="phase-timing">Weeks 1–8</div>
+      <div class="phase-toggle open">▾</div>
+    </div>
+    <div class="phase-body open">
+
+      <div class="step" data-step="1">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 1</div>
+          <div class="step-title">Establish your tax residency timeline</div>
+          <ul class="step-bullets">
+            <li>Determine your exact move date to Serbia</li>
+            <li>Serbian tax residency triggers at: <strong>183 days in-country</strong> OR centre of economic interests shifts to Serbia</li>
+            <li>Once you arrive and register in Serbia, you're typically Serbian tax residents from that point forward</li>
+            <li>Your annual French tax return for the year of departure must show your departure date — France taxes only to that date</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 2</div>
+          <div class="step-title">Notify French tax authority</div>
+          <ul class="step-bullets">
+            <li>File a departure notice at <strong>impots.gouv.fr</strong> — you'll receive a formal exit certificate</li>
+            <li>Notify URSSAF of your intention to close the auto-entrepreneur</li>
+            <li>No penalties if done cleanly — France has a standard process for this</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 3</div>
+          <div class="step-title">Consult advisors on both sides</div>
+          <ul class="step-bullets">
+            <li>Get a 1–2 hour call with a Serbian tax advisor <span class="tag">~€50–100</span></li>
+            <li>Confirm paušalni obrt is the right structure for your income level — it almost certainly is</li>
+            <li>Verify France-Serbia Double Taxation Treaty coverage — it exists <span class="tag green">✓</span></li>
+            <li>Confirm whether you can operate briefly as a non-resident in Serbia in your first weeks (usually yes)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 4</div>
+          <div class="step-title">Prepare your documentation</div>
+          <ul class="step-bullets">
+            <li>Gather all French business records: invoices, expenses, client contracts</li>
+            <li>Request a certificate of tax compliance from French tax authority</li>
+            <li>List all active clients — you'll need to update their billing details</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase phase-2">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">02</div>
+      <div class="phase-title-block">
+        <div class="phase-label">Phase 2</div>
+        <div class="phase-title">Move & Setup in Serbia</div>
+      </div>
+      <div class="phase-timing">Weeks 9–14</div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" data-step="5">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 5</div>
+          <div class="step-title">Establish Serbian residency</div>
+          <ul class="step-bullets">
+            <li>Sign a lease and rent an apartment</li>
+            <li>Register your address with the local police station <strong>(MUP)</strong> within 24 hours of arrival — this is mandatory</li>
+            <li>Apply for your <strong>PIB</strong> (Poreski Identifikacioni Broj — Serbia's tax ID) — takes approx. 1–2 weeks</li>
+            <li>Open a Serbian bank account: <strong>Raiffeisen, Erste, or UniCredit</strong> are the main expat-friendly options</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="6">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 6</div>
+          <div class="step-title">Register as a Paušalni Obrt</div>
+          <ul class="step-bullets">
+            <li>With your PIB, register as a sole proprietor with the <strong>Serbian Business Register Agency (APR)</strong></li>
+            <li>At €3–5k/month you're comfortably within the RSD 6,000,000/year eligibility threshold (~€51k) <span class="tag green">✓</span></li>
+            <li>Registration fee: ~RSD 1,560 online / RSD 1,670 in person <span class="tag">~€14</span></li>
+            <li>Processing time: ~5 business days</li>
+            <li>The Serbian tax authority sends your monthly fixed bill to your <strong>E-Porezi</strong> account within 48 hours of registration — no complex filings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="7">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 7</div>
+          <div class="step-title">Notify clients & update billing</div>
+          <ul class="step-bullets">
+            <li>Send clients a professional notification: <em>"As of [date], we're now based in Serbia. New invoice details below."</em></li>
+            <li>Update all contracts and invoices with your Serbian address and PIB</li>
+            <li>Keep French phone/email active for continuity if needed</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase phase-3">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">03</div>
+      <div class="phase-title-block">
+        <div class="phase-label">Phase 3</div>
+        <div class="phase-title">Close French Auto-Entrepreneur</div>
+      </div>
+      <div class="phase-timing">Weeks 15–20</div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" data-step="8">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 8</div>
+          <div class="step-title">File your final French tax return</div>
+          <ul class="step-bullets">
+            <li>As an auto-entrepreneur, this covers income earned up to your departure date only</li>
+            <li>No complex liquidation required — it's a simple declaration</li>
+            <li>File online at <strong>impots.gouv.fr</strong></li>
+            <li>Obtain your formal <strong>exit certificate</strong> (attestation fiscale de non-résidence) — keep this permanently</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="9">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 9</div>
+          <div class="step-title">Formally close the auto-entrepreneur</div>
+          <ul class="step-bullets">
+            <li>France replaced the old CFE in 2023 with a single online portal: <strong>Guichet Unique</strong> (procedures.inpi.fr)</li>
+            <li>File a <em>cessation d'activité</em> (business closure) through the portal</li>
+            <li>URSSAF is automatically notified and issues a final social contribution bill</li>
+            <li>Cost: free <span class="tag green">✓</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="10">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 10</div>
+          <div class="step-title">Close your French business bank account</div>
+          <ul class="step-bullets">
+            <li>Once no more French invoices are incoming, close the business account</li>
+            <li>Keep your personal French account open for 3–6 months in case of refunds</li>
+            <li>Transfer remaining balance to your Serbian account</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="11">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 11</div>
+          <div class="step-title">Settle final URSSAF social contributions</div>
+          <ul class="step-bullets">
+            <li>URSSAF issues a final contributions bill calculated to your last active day</li>
+            <li>As a coaching/consulting auto-entrepreneur (profession libérale), your social contribution rate was <strong>21.2% of turnover</strong> — final bill reflects only the revenue earned in your last partial quarter</li>
+            <li>Once settled, contributions stop automatically — no ongoing obligations</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase phase-4">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">04</div>
+      <div class="phase-title-block">
+        <div class="phase-label">Phase 4</div>
+        <div class="phase-title">Verification & Cleanup</div>
+      </div>
+      <div class="phase-timing">Weeks 21–24</div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" data-step="12">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 12</div>
+          <div class="step-title">Get your Serbian tax residency certificate</div>
+          <ul class="step-bullets">
+            <li>Request from the Serbian Tax Administration once 183 days have passed or centre of economic interests is confirmed</li>
+            <li>Useful for: proving non-French residency, opening accounts elsewhere, visa applications</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="13">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 13</div>
+          <div class="step-title">Confirm double-tax treaty protection</div>
+          <ul class="step-bullets">
+            <li>France taxes only income earned up to your departure date</li>
+            <li>Serbia taxes only from the point your residency was registered</li>
+            <li>No overlap = clean transition <span class="tag green">✓</span></li>
+            <li>Keep both your French exit certificate and Serbian residency certificate on file permanently</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="14">
+        <div class="step-checkbox" onclick="toggleStep(this)"></div>
+        <div class="step-content">
+          <div class="step-num">Step 14</div>
+          <div class="step-title">Set up ongoing Serbian compliance</div>
+          <ul class="step-bullets">
+            <li>The Serbian tax authority sends a fixed monthly bill via <strong>E-Porezi</strong> — just pay by the 15th of each month</li>
+            <li>No bookkeeping required beyond recording invoices in a simple <strong>KPO book</strong></li>
+            <li>Annual admin is minimal compared to anything you had in France</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROTECTIONS -->
+  <div class="protections">
+    <h2>✅ Key Protections Against Double Taxation</h2>
+    <div class="protection-item">
+      <div class="protection-icon">🤝</div>
+      <div class="protection-text"><strong>France-Serbia Double Taxation Treaty exists</strong> — prevents the same income being taxed in both countries simultaneously. This is your core legal protection.</div>
+    </div>
+    <div class="protection-item">
+      <div class="protection-icon">📅</div>
+      <div class="protection-text"><strong>Timing is clean:</strong> French tax liability ends on your departure date. Serbian liability begins when you register. No gap, no overlap — if the sequence is followed correctly.</div>
+    </div>
+    <div class="protection-item">
+      <div class="protection-icon">📄</div>
+      <div class="protection-text"><strong>Auto-entrepreneur exit is straightforward:</strong> No company liquidation, no exit tax on unrealised gains, no complex corporate wind-down. Just a closure notification and a final contribution bill.</div>
+    </div>
+    <div class="protection-item">
+      <div class="protection-icon">💶</div>
+      <div class="protection-text"><strong>Paušalni obrt monthly bill is fixed:</strong> The Serbian tax authority calculates your fixed monthly amount based on activity type, municipality, age and gender — not on what you actually earn. At €3–5k/month, expect approximately <strong>€150–300/month all-in.</strong></div>
+    </div>
+  </div>
+
+  <!-- RISKS -->
+  <div class="risks">
+    <h2>⚠️ Key Risks to Avoid</h2>
+
+    <div class="risk-item">
+      <div class="risk-title">Double Taxation Trap</div>
+      <div class="risk-text">Claiming residency in both countries simultaneously means both tax authorities can claim your income.</div>
+      <div class="risk-prevention">Don't register as a Serbian resident until you've officially moved. Get the French exit certificate before filing anything in Serbia.</div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-title">Permanent Establishment Risk</div>
+      <div class="risk-text">If you continue serving French clients from Serbia with a French address or office, France may argue you still have a "fixed base" there. For coaching/consulting with no physical premises, this risk is low — but worth being clean about.</div>
+      <div class="risk-prevention">Invoice from Serbia, have clients pay to your Serbian account, leave no French office or equipment behind.</div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-title">Social Security Gap</div>
+      <div class="risk-text">Between closing French contributions and activating Serbian coverage, there may be a brief uninsured window.</div>
+      <div class="risk-prevention">Your French EHIC card remains valid for up to 3 months after departure. Serbian health insurance (included in paušalni obrt contributions) activates after registration.</div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-title">Cash Flow During Transition</div>
+      <div class="risk-text">Getting a Serbian PIB and bank account takes 5–10 business days. Invoices may still be hitting your French account.</div>
+      <div class="risk-prevention">Open your Serbian account and get your PIB before closing the French account. Run both accounts in parallel for at least 30 days.</div>
+    </div>
+  </div>
+
+
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="timeline-header">
+      <h2>📋 Full Timeline at a Glance</h2>
+    </div>
+    <div class="timeline-body">
+      <div class="timeline-track">
+        <div class="timeline-bar-bg">
+          <div class="timeline-bar-fill" id="timelineFill"></div>
+        </div>
+        <div class="timeline-phases">
+          <div class="tl-phase">
+            <div class="tl-dot" id="tl-0"></div>
+            <div class="tl-label">Planning</div>
+            <div class="tl-weeks">Weeks 1–8</div>
+          </div>
+          <div class="tl-phase">
+            <div class="tl-dot" id="tl-1"></div>
+            <div class="tl-label">Move</div>
+            <div class="tl-weeks">Wks 9–10</div>
+          </div>
+          <div class="tl-phase">
+            <div class="tl-dot" id="tl-2"></div>
+            <div class="tl-label">Setup Serbia</div>
+            <div class="tl-weeks">Weeks 11–14</div>
+          </div>
+          <div class="tl-phase">
+            <div class="tl-dot" id="tl-3"></div>
+            <div class="tl-label">Close France</div>
+            <div class="tl-weeks">Weeks 15–20</div>
+          </div>
+          <div class="tl-phase">
+            <div class="tl-dot" id="tl-4"></div>
+            <div class="tl-label">Verify</div>
+            <div class="tl-weeks">Weeks 21–24</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-section">
+      <span class="progress-label">Your progress</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="timelineProgress"></div>
+      </div>
+      <span class="progress-count" id="timelineCount">0 / 14 steps done</span>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    This guide is for informational purposes only and does not constitute legal or tax advice. Laws and thresholds change — always verify current figures with a qualified tax advisor in both France and Serbia before making any decisions.
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Built for <span>Renaissance — The Balkans</span> community &nbsp;·&nbsp; Your journey to a better life starts here
+</footer>
+
+<script>
+  // PHASE TOGGLE
+  function togglePhase(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.phase-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+
+  // STEP CHECKBOX
+  let completedSteps = new Set();
+  const totalSteps = 14;
+
+  function toggleStep(checkbox) {
+    const step = checkbox.closest('.step');
+    const stepNum = parseInt(step.dataset.step);
+    const isChecked = checkbox.classList.contains('checked');
+
+    if (isChecked) {
+      checkbox.classList.remove('checked');
+      step.classList.remove('done');
+      completedSteps.delete(stepNum);
+    } else {
+      checkbox.classList.add('checked');
+      step.classList.add('done');
+      completedSteps.add(stepNum);
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const count = completedSteps.size;
+    const pct = (count / totalSteps) * 100;
+
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = count + ' / ' + totalSteps;
+    document.getElementById('timelineProgress').style.width = pct + '%';
+    document.getElementById('timelineCount').textContent = count + ' / ' + totalSteps + ' steps done';
+
+    // Timeline dots
+    const phaseBreaks = [4, 5, 7, 11, 14];
+    const dots = ['tl-0','tl-1','tl-2','tl-3','tl-4'];
+    dots.forEach((id, i) => {
+      const dot = document.getElementById(id);
+      if (count >= phaseBreaks[i]) {
+        dot.className = 'tl-dot done';
+      } else if (count >= (phaseBreaks[i-1] || 0)) {
+        dot.className = 'tl-dot active';
+      } else {
+        dot.className = 'tl-dot';
+      }
+    });
+
+    document.getElementById('timelineFill').style.width = pct + '%';
+  }
+
+  // INIT
+  updateProgress();
+</script>
+</body>
+</html>
